@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QR Code Generator</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeInUp {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+    .glow-button {
+      box-shadow: 0 0 10px rgba(99, 102, 241, 0.6);
+    }
+    .glow-button:hover {
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.9);
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-fuchsia-600 to-indigo-700 min-h-screen flex items-center justify-center text-white">
+  <div class="bg-white text-gray-800 rounded-xl shadow-2xl p-8 w-full max-w-md animate-fadeInUp">
+    <h1 class="text-4xl font-extrabold text-center mb-6 text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-purple-600">
+      🚀 QR Code Magic
+    </h1>
+
+    <input type="text" id="textInput" placeholder="Enter text or URL"
+      class="w-full px-4 py-2 mb-4 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-300" />
+
+    <button onclick="generateQR()"
+      class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded glow-button transition duration-300">
+      ✨ Generate QR Code
+    </button>
+
+    <div class="flex justify-center mt-6 opacity-0 transition-opacity duration-700" id="qrWrapper">
+      <canvas id="qrCanvas" class="rounded-lg shadow-lg scale-90 hover:scale-100 transition-transform duration-300"></canvas>
+    </div>
+
+    <button onclick="downloadQR()"
+      class="w-full mt-6 bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 px-4 rounded glow-button transition duration-300">
+      📥 Download QR Code
+    </button>
+  </div>
+
+  <script>
+    function generateQR() {
+      const text = document.getElementById('textInput').value.trim();
+      const canvas = document.getElementById('qrCanvas');
+      const wrapper = document.getElementById('qrWrapper');
+
+      wrapper.style.opacity = 0;
+
+      if (text) {
+        QRCode.toCanvas(canvas, text, function (error) {
+          if (error) {
+            console.error("QR generation failed:", error);
+            alert("Failed to generate QR code.");
+          } else {
+            wrapper.style.opacity = 1;
+          }
+        });
+      } else {
+        alert("Please enter text or a URL.");
+      }
+    }
+
+    function downloadQR() {
+      const canvas = document.getElementById('qrCanvas');
+      const link = document.createElement('a');
+      link.download = 'qr-code.png';
+      link.href = canvas.toDataURL();
+      link.click();
+    }
+  </script>
+</body>
+</html>
